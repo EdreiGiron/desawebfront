@@ -1,0 +1,69 @@
+<div class="container">
+  <h2>Nueva Orden</h2>
+
+  <div class="card">
+    <div class="row">
+      <label>Persona:</label>
+      <select [(ngModel)]="personId">
+        <option [ngValue]="0">-- Seleccione --</option>
+        <option *ngFor="let p of persons" [ngValue]="p.id">
+          {{ p.firstName }} {{ p.lastName }} ({{ p.email }})
+        </option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Ítem:</label>
+      <select [(ngModel)]="itemId">
+        <option [ngValue]="0">-- Seleccione --</option>
+        <option *ngFor="let i of items" [ngValue]="i.id">
+          {{ i.name }} — Q{{ i.price | number:'1.2-2' }}
+        </option>
+      </select>
+
+      <label>Cantidad:</label>
+      <input type="number" min="1" [(ngModel)]="quantity">
+      <button (click)="addDetail()">Agregar</button>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="details.length">
+    <h3>Detalle</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Ítem</th><th>Precio</th><th>Cantidad</th><th>Total</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of details; let i = index">
+          <td>{{ d.itemName }}</td>
+          <td>Q{{ d.price | number:'1.2-2' }}</td>
+          <td>{{ d.quantity }}</td>
+          <td>Q{{ d.total | number:'1.2-2' }}</td>
+          <td><button (click)="removeDetail(i)">Quitar</button></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="right"><b>Total</b></td>
+          <td colspan="2"><b>Q{{ grandTotal | number:'1.2-2' }}</b></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button [disabled]="loading" (click)="createOrder()">Crear Orden</button>
+  </div>
+
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <div class="card" *ngIf="lastOrder">
+    <h3>Orden creada</h3>
+    <p><b>No.:</b> {{ lastOrder.number }}</p>
+    <p><b>Persona:</b> {{ lastOrder.personName || lastOrder.personId }}</p>
+    <p><b>Fecha:</b> {{ lastOrder.createdAt | date:'short' }}</p>
+    <p><b>Total:</b> Q{{ lastOrder.grandTotal | number:'1.2-2' }}</p>
+  </div>
+</div>
